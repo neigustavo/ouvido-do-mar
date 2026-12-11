@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ouvido do Mar</title>
+<meta name="claude:search" content="Protótipo de site de um projeto escolar de ciência sobre um hidrofone caseiro e inteligência artificial que ouve o ruído subaquático num porto. O fundo é um mar interativo: começa à superfície com um barquinho e, ao fazer scroll, mergulha cada vez mais fundo, com bolhas, peixes, medusas e um medidor de profundidade, até ao fundo do mar.">
+<meta name="description" content="Projeto escolar de ciência: um hidrofone caseiro e um modelo de inteligência artificial para ouvir e medir o ruído subaquático no Porto de Leixões.">
+<meta name="theme-color" content="#0a2c4a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Ouvido do Mar">
+<meta property="og:description" content="Um hidrofone feito por nós e um modelo de IA para ouvir o que se passa debaixo de água no Porto de Leixões.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#7cc8ef;--sky2:#d4f0fc;--title:#0a2c4a;--ink:#e8f4fa;--soft:#a9c8d8;--accent:#5fe0e8;--glass:rgba(4,24,43,.45);--line:rgba(255,255,255,.15);--nav:#0a2c4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#0b1b3a;--sky2:#2a4f7a;--title:#f2f8fc;--nav:#03101b;color-scheme:dark}}
+:root[data-theme="dark"]{--sky1:#0b1b3a;--sky2:#2a4f7a;--title:#f2f8fc;--nav:#03101b;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:#04182b;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+#ocean{position:fixed;inset:0;z-index:-2;background:#1d8fb8}
+#bubbles{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0}
+#bubbles span{position:absolute;bottom:-20px;border:1.5px solid rgba(255,255,255,.55);border-radius:50%;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(20px)}}
+#life{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#life i{position:absolute;font-style:normal;animation:swim linear infinite}
+@keyframes swim{from{left:-8%}to{left:105%}}
+#life i.l{animation-name:swimL}@keyframes swimL{from{left:105%}to{left:-8%}}
+#life i.r{transform:scaleX(-1)}
+#life i.s{animation:none}
+#life i span{display:inline-block}
+.fish{animation:wig .5s ease-in-out infinite alternate}@keyframes wig{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.dol{animation:arc 2.6s ease-in-out infinite}@keyframes arc{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-45px) rotate(-22deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(25px) rotate(18deg)}}
+.oct{animation:jet 2.4s ease-in-out infinite}@keyframes jet{0%,100%{transform:translateY(0) scale(1,1)}15%{transform:translateY(8px) scale(1.15,.85)}35%{transform:translateY(-40px) scale(.8,1.25)}70%{transform:translateY(-25px) scale(1,1)}}
+.jel{animation:pulse 3.2s ease-in-out infinite}@keyframes pulse{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(6px) scale(1.15,.85)}55%{transform:translateY(-30px) scale(.9,1.15)}}
+.tur{animation:glide 4s ease-in-out infinite}@keyframes glide{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.puf{animation:puff 3s ease-in-out infinite}@keyframes puff{0%,60%,100%{transform:scale(1)}75%{transform:scale(1.45)}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--nav);display:flex;gap:1rem;align-items:center;padding:.8rem 1.2rem;overflow-x:auto}
+nav b{color:#fff;font-family:Fraunces,serif;margin-right:auto;white-space:nowrap}
+nav a{color:#bfe3ea;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.hero{position:relative;z-index:1;background:linear-gradient(180deg,var(--sky1),var(--sky2));text-align:center;padding:4rem 1.2rem 0;color:var(--title)}
+.hero h1{font-size:clamp(2.4rem,8vw,4.5rem)}
+.hero p{max-width:36rem;margin:0 auto 1rem}
+.sea{position:relative;height:140px;margin:0 -1.2rem}
+.boat{position:absolute;left:50%;bottom:30px;width:130px;margin-left:-65px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px) rotate(-3deg)}}
+.waves{position:absolute;bottom:0;left:0;width:200%;height:80px;animation:drift 8s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+main,footer{position:relative;z-index:1}
+section{max-width:68rem;margin:0 auto;padding:5rem 1.2rem}
+.tag{color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card,.panel{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:1.5rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card .n{font-family:Fraunces,serif;font-size:2rem;color:var(--accent)}
+.card p,.panel p,small{color:var(--soft);margin:0}
+.fq{margin:1.2rem 0 0}
+.fq-row{display:grid;grid-template-columns:11rem 1fr;gap:.4rem 1rem;align-items:center;margin:.7rem 0}
+.fq-l b{display:block}.fq-l small{display:block;font-size:.8rem}
+.fq-t{position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.06)}
+.fq-t::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--lim);right:0;border-left:2px dashed #ffd54a;background:repeating-linear-gradient(135deg,rgba(255,213,74,.10) 0 6px,transparent 6px 12px);border-radius:0 8px 8px 0}
+.fq-t i{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--accent)}
+.fq-t i.faint{opacity:.45}
+.fq-t i.out{background:repeating-linear-gradient(135deg,var(--accent) 0 5px,transparent 5px 9px);border:1px solid var(--accent)}
+.fq-ax .fq-t{height:auto;background:none;font-size:.75rem;color:var(--soft)}
+.fq-ax .fq-t::after{display:none}
+.fq-ax .fq-t span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.fq-ax .fq-t span:first-child{transform:none}
+.fq-ax .fq-t .lim{top:1.2rem;color:#ffd54a;font-weight:600}
+.fq-ax{height:2.6rem;align-items:start}
+.fq{--lim:78.6%}
+@media (max-width:560px){.fq-row{grid-template-columns:1fr}.fq-ax>span:first-child{display:none}}
+#depth{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:6;background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:.45rem 1rem;font-weight:600;backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
+footer{text-align:center;padding:4rem 1.2rem 2rem;background:linear-gradient(180deg,transparent,#3b3424 60%);color:#d8ccb0}
+footer .bed{font-size:2rem;letter-spacing:.6rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="ocean" aria-hidden="true"></div><div id="bubbles" aria-hidden="true"></div><div id="life" aria-hidden="true"></div>
+<nav aria-label="Secções do site"><b>🎧 Ouvido do Mar</b><a href="#sobre">Sobre</a><a href="#como">Como funciona</a><a href="#ciencia">Ciência</a><a href="#plano">Plano</a><a href="#equipa">Equipa</a><a href="#concurso">Concurso</a></nav>
+
+<header class="hero">
+  <h1>Ouvido do Mar</h1>
+  <p>Um hidrofone feito por nós e um modelo de inteligência artificial para ouvir o que se passa debaixo de água no Porto de Leixões.</p>
+  <p><small style="color:inherit;opacity:.75">↓ Faz scroll para mergulhar</small></p>
+  <div class="sea">
+    <svg class="boat" viewBox="0 0 130 90" aria-hidden="true"><path d="M62 8v44" stroke="#5a3b1e" stroke-width="3"/><path d="M64 10l30 30H64z" fill="#fff"/><path d="M60 14L36 44h24z" fill="#f2c94c"/><path d="M8 52h114l-16 24H24z" fill="#d9534f"/><path d="M18 60h94" stroke="#fff" stroke-width="3"/><path d="M62 76v14" stroke="#ccc" stroke-dasharray="3 3"/><circle cx="62" cy="90" r="3" fill="#ffd54a"/></svg>
+    <svg class="waves" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q75 10 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V80 H0Z" fill="#1d8fb8"/></svg>
+  </div>
+</header>
+
+<main>
+<section id="sobre"><div class="panel">
+  <div class="tag">O problema</div>
+  <h2>O mar não é silencioso</h2>
+  <p>Golfinhos, peixes e crustáceos usam o som para comunicar, orientar-se e encontrar comida. Os barcos também fazem barulho, e muito. Esse ruído é uma poluição que não se vê, mas que afeta a vida marinha. Queremos construir uma forma barata de o ouvir e medir.</p>
+</div></section>
+
+<section id="como">
+  <div class="tag">Como funciona</div>
+  <h2>Três partes, um sistema</h2>
+  <div class="grid">
+    <div class="card"><div class="n">01</div><h3>Ouvir</h3><p>Disco piezoelétrico vedado em resina, pré-amplificador com JFET e cabo blindado, numa boia com suportes impressos em ABS.</p></div>
+    <div class="card"><div class="n">02</div><h3>Gravar</h3><p>Saídas de campo a Leixões, com cada som guardado com data, hora, local e o que se viu à superfície.</p></div>
+    <div class="card"><div class="n">03</div><h3>Reconhecer</h3><p>Um modelo de IA lê o espectrograma e identifica barco, golfinho, outros animais ou ruído de fundo, a correr num Raspberry Pi.</p></div>
+  </div>
+</section>
+
+<section id="ciencia"><div class="panel">
+  <div class="tag">A ciência</div>
+  <h2>Cada som tem a sua frequência</h2>
+  <!-- Escala logarítmica de 10 Hz a 200 kHz: posição = (log10(f) - 1) / 4,301 × 100% -->
+  <figure class="fq" style="margin-left:0;margin-right:0">
+    <div class="fq-row"><span class="fq-l"><b>Barcos</b><small>grave e contínuo, abaixo de 1 kHz</small></span><span class="fq-t"><i style="left:0;width:46.5%"></i></span></div>
+    <div class="fq-row"><span class="fq-l"><b>Golfinhos · assobios</b><small>entre 2 e 20 kHz</small></span><span class="fq-t"><i style="left:53.5%;width:23.2%"></i></span></div>
+    <div class="fq-row"><span class="fq-l"><b>Golfinhos · cliques</b><small>acima de 20 kHz, fora do nosso alcance</small></span><span class="fq-t"><i class="out" style="left:76.7%;width:20.4%"></i></span></div>
+    <div class="fq-row"><span class="fq-l"><b>Fundo</b><small>ondas, chuva, correntes e crustáceos</small></span><span class="fq-t"><i class="faint" style="left:0;width:100%"></i></span></div>
+    <div class="fq-row fq-ax" aria-hidden="true"><span></span><span class="fq-t"><span style="left:0">10 Hz</span><span style="left:23.25%">100 Hz</span><span style="left:46.5%">1 kHz</span><span style="left:69.75%">10 kHz</span><span style="left:93%">100 kHz</span><span class="lim" style="left:78.6%">↑ 24 kHz</span></span></div>
+    <figcaption><small>Escala logarítmica: cada marca é 10 vezes a anterior. A zona tracejada a amarelo fica acima de 24 kHz.</small></figcaption>
+  </figure>
+  <p style="margin-top:1rem">Gravamos a 48 kHz, por isso ouvimos até 24 kHz (a linha amarela): chega para barcos e assobios, mas não para os cliques mais agudos dos golfinhos.</p>
+</div></section>
+
+<section id="plano">
+  <div class="tag">O plano</div>
+  <h2>Três versões até junho</h2>
+  <div class="grid">
+    <div class="card"><div class="n">V1</div><h3>Bancada · dezembro</h3><p>Hidrofone e pré-amplificador ligados ao portátil, a gravar num balde ou aquário.</p></div>
+    <div class="card"><div class="n">V2</div><h3>Campo · março</h3><p>Hidrofone robusto com cabo longo, lastro e peças 3D. Gravações em Leixões e primeiro modelo de IA.</p></div>
+    <div class="card"><div class="n">V3</div><h3>Estação · maio</h3><p>Raspberry Pi numa caixa estanque, a gravar sozinho e a registar deteções hora a hora.</p></div>
+  </div>
+</section>
+
+<section id="equipa">
+  <div class="tag">Quem somos</div>
+  <h2>A equipa</h2>
+  <div class="grid">
+    <div class="card"><h3>Theo</h3><p>Equipa Ouvido do Mar</p></div>
+    <div class="card"><h3>Pedro</h3><p>Equipa Ouvido do Mar</p></div>
+    <div class="card"><h3>Letícia Marinho</h3><p>Mentora · Centro de Inovação Carlos Fiolhais (CICF)</p></div>
+    <div class="card"><h3>Hugo Jesus</h3><p>Mentor · Centro de Inovação Carlos Fiolhais (CICF)</p></div>
+  </div>
+</section>
+
+<section id="concurso"><div class="panel">
+  <div class="tag">Concurso</div>
+  <h2>Prémio Atlântico Júnior 2026/2027</h2>
+  <p>Organizado pela FLAD e pela Ciência Viva. O Ouvido do Mar encaixa em dois temas: preservação da biodiversidade marinha e mitigação da poluição marinha. Universo GREEN: tecnologia ao serviço do planeta.</p>
+</div></section>
+</main>
+
+<footer><div class="bed" aria-hidden="true">🪸🌿🦀🐚🪸🌿</div>Ouvido do Mar · Escuta passiva: o hidrofone só ouve, não perturba os animais.</footer>
+<div id="depth" aria-hidden="true">0 m</div>
+
+<script>
+const ocean=document.getElementById('ocean'),bub=document.getElementById('bubbles'),life=document.getElementById('life'),meter=document.getElementById('depth');
+const stops=[[29,143,184],[11,74,115],[4,24,43],[1,8,16]];
+function mix(f){const p=f*(stops.length-1),i=Math.min(Math.floor(p),stops.length-2),t=p-i;return stops[i].map((c,k)=>Math.round(c+(stops[i+1][k]-c)*t))}
+function update(){
+  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),f=Math.min(1,scrollY/max);
+  const a=mix(f),b=mix(Math.min(1,f+.15));
+  ocean.style.background=`linear-gradient(180deg,rgb(${a}),rgb(${b}))`;
+  bub.style.opacity=Math.min(1,f*4);
+  meter.textContent=Math.round(f*30)+' m';
+}
+for(let i=0;i<22;i++){const s=document.createElement('span'),d=4+Math.random()*12;
+  Object.assign(s.style,{left:Math.random()*100+'%',width:d+'px',height:d+'px',animationDuration:6+Math.random()*8+'s',animationDelay:-Math.random()*12+'s'});bub.appendChild(s)}
+function populate(){
+  life.innerHTML='';const top=document.querySelector('.hero').offsetHeight,H=document.documentElement.scrollHeight;
+  const zones=[['🐟','🐠','🐟','🐬'],['🐠','🐡','🐢','🐟'],['🪼','🦑','🐙','🪼']];
+  const kind={'🐬':['dol',.8],'🐙':['oct',2.5],'🦑':['oct',1.8],'🪼':['jel',3],'🐢':['tur',1.6],'🐡':['puf',1.4]};
+  for(let i=0;i<16;i++){const f=i/16,y=top+60+f*(H-top-400),z=zones[Math.min(2,Math.floor(f*3))];
+    const e=document.createElement('i'),dir=Math.random()<.5;
+    const em=z[Math.floor(Math.random()*z.length)],k=kind[em]||['fish',1];
+    e.innerHTML='<span class="'+k[0]+'" style="animation-delay:-'+(Math.random()*3).toFixed(2)+'s">'+em+'</span>';
+    e.className=dir?'r':'l';
+    Object.assign(e.style,{top:y+'px',fontSize:22+Math.random()*26+'px',opacity:.85-f*.3,animationDuration:(18+Math.random()*20)*k[1]+'s',animationDelay:-Math.random()*30+'s'});
+    life.appendChild(e)}
+}
+// No telemóvel, a barra de endereço muda a altura do ecrã ao fazer scroll e dispara "resize".
+// Só voltamos a espalhar os animais quando a LARGURA muda (rodar o ecrã, redimensionar a janela).
+let lastW=innerWidth,rt;
+addEventListener('scroll',update,{passive:true});
+addEventListener('resize',()=>{update();if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(populate,200)});
+populate();update();
+</script>
+</body>
+</html>
